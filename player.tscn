@@ -1,0 +1,207 @@
+[gd_scene load_steps=22 format=3 uid="uid://sg41egvwmotw"]
+
+[ext_resource type="Script" uid="uid://debui2o2yfy6d" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://ch3ukscfn4haf" path="res://squash_object.gd" id="1_op7ga"]
+[ext_resource type="Texture2D" uid="uid://ppvemt4upa34" path="res://人物/1.png" id="2_b26j0"]
+[ext_resource type="Texture2D" uid="uid://b2svvrs8i0cx2" path="res://人物/a.png" id="2_urp6f"]
+[ext_resource type="Texture2D" uid="uid://brnywi6exqi61" path="res://人物/b.png" id="3_bwjto"]
+[ext_resource type="Script" uid="uid://bxwt0abceqqnl" path="res://main.gd" id="3_dw050"]
+[ext_resource type="Script" uid="uid://dcd0dgkixa865" path="res://ground.gd" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://dfamw8n333v86" path="res://人物/2.png" id="3_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://b4k2qntebtdgs" path="res://人物/Shade1.png" id="3_q13i1"]
+[ext_resource type="Texture2D" uid="uid://b0l424h4634e" path="res://人物/c.png" id="4_606se"]
+[ext_resource type="Texture2D" uid="uid://bwlidtbk1wp00" path="res://人物/3.png" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://cnrjawgfsqp70" path="res://人物/jump.png" id="4_u1c27"]
+[ext_resource type="Script" uid="uid://y5ie5c0i7fw4" path="res://obstacle_timer.gd" id="5_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://ci6f7x13sq25o" path="res://人物/4.png" id="5_ivps1"]
+[ext_resource type="Texture2D" uid="uid://dddlry8kdp7wk" path="res://人物/d.png" id="5_u1c27"]
+[ext_resource type="Texture2D" uid="uid://b84pvchhvkp5i" path="res://人物/shade2.png" id="13_u1c27"]
+[ext_resource type="Texture2D" uid="uid://d1i4esickuvwn" path="res://IMG_1093.png" id="14_606se"]
+[ext_resource type="Script" uid="uid://be0qn8sevkm5n" path="res://spawner.gd" id="19_pylmc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_urp6f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_u1c27")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bwjto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bwjto")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("2_b26j0")
+}, {
+"duration": 0.5,
+"texture": ExtResource("3_n7ghd")
+}, {
+"duration": 0.5,
+"texture": ExtResource("4_nvl01")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_ivps1")
+}, {
+"duration": 0.5,
+"texture": ExtResource("4_nvl01")
+}, {
+"duration": 0.5,
+"texture": ExtResource("3_n7ghd")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(130, 188)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(1466.625, 313)
+
+[node name="Node2D" type="Node2D" groups=["stoppable"]]
+
+[node name="SquashObject" type="Node2D" parent="." groups=["stoppable"]]
+position = Vector2(157.50003, 505.99997)
+scale = Vector2(0.59654194, 0.5454544)
+script = ExtResource("1_op7ga")
+
+[node name="shade" type="Sprite2D" parent="SquashObject"]
+visible = false
+z_index = 1
+position = Vector2(-6.7053223, 0)
+texture = ExtResource("13_u1c27")
+
+[node name="Sprite2D" type="Sprite2D" parent="SquashObject"]
+z_index = 1
+position = Vector2(-26.821331, -10.083285)
+scale = Vector2(0.91304314, 0.586957)
+texture = ExtResource("3_q13i1")
+
+[node name="main" type="Node2D" parent="." groups=["stoppable"]]
+script = ExtResource("3_dw050")
+
+[node name="player" type="CharacterBody2D" parent="main"]
+position = Vector2(3, 26)
+collision_mask = 3
+script = ExtResource("1_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="main/player"]
+z_index = 3
+position = Vector2(157.5, 359.66672)
+scale = Vector2(0.14778645, 0.14778645)
+sprite_frames = SubResource("SpriteFrames_urp6f")
+animation = &"run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="main/player"]
+position = Vector2(147, 362)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="Hitbox" type="Area2D" parent="main/player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="main/player/Hitbox"]
+position = Vector2(148, 362)
+shape = SubResource("RectangleShape2D_i3pqv")
+
+[node name="Ground" type="StaticBody2D" parent="main" groups=["stoppable"]]
+position = Vector2(3, 26)
+script = ExtResource("3_hqtel")
+
+[node name="Sprite2D" type="Sprite2D" parent="main/Ground"]
+position = Vector2(726, 452)
+scale = Vector2(0.48615918, 0.48615918)
+texture = ExtResource("14_606se")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="main/Ground"]
+position = Vector2(738.6875, 602.5)
+shape = SubResource("RectangleShape2D_hqtel")
+
+[node name="Ground2" type="StaticBody2D" parent="main" groups=["stoppable"]]
+position = Vector2(1484, 26)
+script = ExtResource("3_hqtel")
+
+[node name="Sprite2D" type="Sprite2D" parent="main/Ground2"]
+position = Vector2(733, 452)
+scale = Vector2(0.48615918, 0.48615918)
+texture = ExtResource("14_606se")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="main/Ground2"]
+position = Vector2(722.875, 602.5)
+shape = SubResource("RectangleShape2D_hqtel")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="main" groups=["stoppable"]]
+
+[node name="UI" type="Control" parent="main/CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="main/CanvasLayer/UI"]
+layout_mode = 0
+offset_left = 971.0
+offset_top = 33.0
+offset_right = 1133.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 25
+text = "Score: 0"
+vertical_alignment = 1
+
+[node name="GameOverScreen" type="Control" parent="main/CanvasLayer/UI"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RetryButton" type="Button" parent="main/CanvasLayer/UI/GameOverScreen" groups=["stoppable"]]
+z_index = 5
+layout_mode = 0
+offset_left = 955.0
+offset_top = 521.0
+offset_right = 1082.0
+offset_bottom = 590.0
+theme_override_font_sizes/font_size = 30
+button_mask = 3
+text = "RETRY"
+
+[node name="SpeedLabel" type="Label" parent="main/CanvasLayer"]
+offset_left = 20.0
+offset_top = 609.0
+offset_right = 269.0
+offset_bottom = 724.0
+
+[node name="Spawner" type="Node2D" parent="main"]
+position = Vector2(1329, 443)
+script = ExtResource("19_pylmc")
+
+[node name="ObstacleTimer" type="Timer" parent="main/Spawner"]
+wait_time = 3.0
+autostart = true
+script = ExtResource("5_1jxqw")
+
+[connection signal="area_entered" from="main/player/Hitbox" to="main/player" method="_on_hitbox_area_entered"]
+[connection signal="pressed" from="main/CanvasLayer/UI/GameOverScreen/RetryButton" to="main" method="_on_retry_button_pressed"]
+[connection signal="timeout" from="main/Spawner/ObstacleTimer" to="main" method="_on_obstacle_timer_timeout"]

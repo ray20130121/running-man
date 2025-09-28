@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://kr0nj36ry30y"]
+
+[ext_resource type="Script" uid="uid://be0qn8sevkm5n" path="res://spawner.gd" id="1_vcivv"]
+[ext_resource type="Texture2D" uid="uid://cnmg7eycx80vy" path="res://Adobe Express - file (2).png" id="2_ieiia"]
+[ext_resource type="Texture2D" uid="uid://b4k2qntebtdgs" path="res://人物/Shade1.png" id="3_vcivv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uso3a"]
+size = Vector2(336, 85)
+
+[node name="Obstacle" type="Area2D" groups=["obstacles", "stoppable"]]
+position = Vector2(551, -189)
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("1_vcivv")
+obstacle_scene = null
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visibility_layer = 3
+z_index = 2
+position = Vector2(700.1875, 405.81247)
+scale = Vector2(0.38635248, 0.38635248)
+texture = ExtResource("2_ieiia")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(704, 454.5)
+shape = SubResource("RectangleShape2D_uso3a")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(702.5, 497.50003)
+scale = Vector2(1.7089337, 0.54150206)
+texture = ExtResource("3_vcivv")
+
+[node name="Node2D" type="Node2D" parent="."]
